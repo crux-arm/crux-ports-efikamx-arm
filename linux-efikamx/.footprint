@@ -13,6 +13,10 @@ drwxr-xr-x	root/root	lib/modules/3.2.23-efikamx/kernel/crypto/
 -rw-r--r--	root/root	lib/modules/3.2.23-efikamx/kernel/crypto/lzo.ko
 -rw-r--r--	root/root	lib/modules/3.2.23-efikamx/kernel/crypto/md5.ko
 drwxr-xr-x	root/root	lib/modules/3.2.23-efikamx/kernel/drivers/
+drwxr-xr-x	root/root	lib/modules/3.2.23-efikamx/kernel/drivers/base/
+drwxr-xr-x	root/root	lib/modules/3.2.23-efikamx/kernel/drivers/base/regmap/
+-rw-r--r--	root/root	lib/modules/3.2.23-efikamx/kernel/drivers/base/regmap/regmap-i2c.ko
+-rw-r--r--	root/root	lib/modules/3.2.23-efikamx/kernel/drivers/base/regmap/regmap-spi.ko
 drwxr-xr-x	root/root	lib/modules/3.2.23-efikamx/kernel/drivers/cpufreq/
 -rw-r--r--	root/root	lib/modules/3.2.23-efikamx/kernel/drivers/cpufreq/cpufreq_conservative.ko
 -rw-r--r--	root/root	lib/modules/3.2.23-efikamx/kernel/drivers/cpufreq/cpufreq_ondemand.ko
@@ -104,8 +108,6 @@ drwxr-xr-x	root/root	lib/modules/3.2.23-efikamx/kernel/fs/squashfs/
 -rw-r--r--	root/root	lib/modules/3.2.23-efikamx/kernel/fs/squashfs/squashfs.ko
 drwxr-xr-x	root/root	lib/modules/3.2.23-efikamx/kernel/lib/
 -rw-r--r--	root/root	lib/modules/3.2.23-efikamx/kernel/lib/crc-itu-t.ko
-drwxr-xr-x	root/root	lib/modules/3.2.23-efikamx/kernel/lib/lzo/
--rw-r--r--	root/root	lib/modules/3.2.23-efikamx/kernel/lib/lzo/lzo_compress.ko
 drwxr-xr-x	root/root	lib/modules/3.2.23-efikamx/kernel/lib/zlib_deflate/
 -rw-r--r--	root/root	lib/modules/3.2.23-efikamx/kernel/lib/zlib_deflate/zlib_deflate.ko
 drwxr-xr-x	root/root	lib/modules/3.2.23-efikamx/kernel/net/
@@ -121,6 +123,27 @@ drwxr-xr-x	root/root	lib/modules/3.2.23-efikamx/kernel/net/netfilter/
 drwxr-xr-x	root/root	lib/modules/3.2.23-efikamx/kernel/net/wireless/
 -rw-r--r--	root/root	lib/modules/3.2.23-efikamx/kernel/net/wireless/cfg80211.ko
 -rw-r--r--	root/root	lib/modules/3.2.23-efikamx/kernel/net/wireless/lib80211.ko
+drwxr-xr-x	root/root	lib/modules/3.2.23-efikamx/kernel/sound/
+-rw-r--r--	root/root	lib/modules/3.2.23-efikamx/kernel/sound/ac97_bus.ko
+drwxr-xr-x	root/root	lib/modules/3.2.23-efikamx/kernel/sound/core/
+-rw-r--r--	root/root	lib/modules/3.2.23-efikamx/kernel/sound/core/snd-hwdep.ko
+-rw-r--r--	root/root	lib/modules/3.2.23-efikamx/kernel/sound/core/snd-page-alloc.ko
+-rw-r--r--	root/root	lib/modules/3.2.23-efikamx/kernel/sound/core/snd-pcm.ko
+-rw-r--r--	root/root	lib/modules/3.2.23-efikamx/kernel/sound/core/snd-rawmidi.ko
+-rw-r--r--	root/root	lib/modules/3.2.23-efikamx/kernel/sound/core/snd-timer.ko
+-rw-r--r--	root/root	lib/modules/3.2.23-efikamx/kernel/sound/core/snd.ko
+drwxr-xr-x	root/root	lib/modules/3.2.23-efikamx/kernel/sound/soc/
+drwxr-xr-x	root/root	lib/modules/3.2.23-efikamx/kernel/sound/soc/codecs/
+-rw-r--r--	root/root	lib/modules/3.2.23-efikamx/kernel/sound/soc/codecs/snd-soc-sgtl5000.ko
+drwxr-xr-x	root/root	lib/modules/3.2.23-efikamx/kernel/sound/soc/imx/
+-rw-r--r--	root/root	lib/modules/3.2.23-efikamx/kernel/sound/soc/imx/snd-soc-imx-mx2.ko
+-rw-r--r--	root/root	lib/modules/3.2.23-efikamx/kernel/sound/soc/imx/snd-soc-imx-sgtl5000.ko
+-rw-r--r--	root/root	lib/modules/3.2.23-efikamx/kernel/sound/soc/imx/snd-soc-imx.ko
+-rw-r--r--	root/root	lib/modules/3.2.23-efikamx/kernel/sound/soc/snd-soc-core.ko
+-rw-r--r--	root/root	lib/modules/3.2.23-efikamx/kernel/sound/soundcore.ko
+drwxr-xr-x	root/root	lib/modules/3.2.23-efikamx/kernel/sound/usb/
+-rw-r--r--	root/root	lib/modules/3.2.23-efikamx/kernel/sound/usb/snd-usb-audio.ko
+-rw-r--r--	root/root	lib/modules/3.2.23-efikamx/kernel/sound/usb/snd-usbmidi-lib.ko
 -rw-r--r--	root/root	lib/modules/3.2.23-efikamx/modules.alias
 -rw-r--r--	root/root	lib/modules/3.2.23-efikamx/modules.alias.bin
 -rw-r--r--	root/root	lib/modules/3.2.23-efikamx/modules.builtin
@@ -128,7 +151,7 @@ drwxr-xr-x	root/root	lib/modules/3.2.23-efikamx/kernel/net/wireless/
 -rw-r--r--	root/root	lib/modules/3.2.23-efikamx/modules.builtin.bin
 -rw-r--r--	root/root	lib/modules/3.2.23-efikamx/modules.dep
 -rw-r--r--	root/root	lib/modules/3.2.23-efikamx/modules.dep.bin
--rw-r--r--	root/root	lib/modules/3.2.23-efikamx/modules.devname (EMPTY)
+-rw-r--r--	root/root	lib/modules/3.2.23-efikamx/modules.devname
 -rw-r--r--	root/root	lib/modules/3.2.23-efikamx/modules.order
 -rw-r--r--	root/root	lib/modules/3.2.23-efikamx/modules.softdep
 -rw-r--r--	root/root	lib/modules/3.2.23-efikamx/modules.symbols

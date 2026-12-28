@@ -1,12 +1,12 @@
 # Description: Linux 3.x Kernel binaries for EfikaMX
 # URL: https://github.com/sepen/linux-3.x-efikamx
 # Maintainer: CRUX-ARM System Team, devel at crux-arm dot nu
-# Depends on: gcc48 u-boot-tools
+# Depends on: eudev-extras gcc48 u-boot-tools
 
 name=linux-efikamx
 version=3.2.23
-release=3
-_date=20261228
+release=5
+_date=20261228.1
 
 source=(https://github.com/sepen/linux-3.x-efikamx/archive/refs/tags/v$version-$_date.tar.gz \
   config-$version)
