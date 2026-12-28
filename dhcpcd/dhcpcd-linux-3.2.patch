@@ -1,0 +1,31 @@
+--- a/src/bpf-linux.c
++++ b/src/bpf-linux.c
+@@ -198,7 +198,13 @@
+ #ifdef SO_LOCK_FILTER
+ 	int fd = bpf->bpf_fd, on = 1;
+ 
+-	return setsockopt(fd, SOL_SOCKET, SO_LOCK_FILTER, &on, sizeof(on));
++	if (setsockopt(fd, SOL_SOCKET, SO_LOCK_FILTER, &on, sizeof(on)) == -1) {
++		/* Linux < 3.9 can't lock the filter */
++		if (errno == ENOPROTOOPT)
++			errno = ENOSYS;
++		return -1;
++	}
++	return 0;
+ #else
+ 	UNUSED(bpf);
+ 	errno = ENOSYS;
+--- a/src/if-linux.c
++++ b/src/if-linux.c
+@@ -118,6 +118,11 @@
+ #endif
+ #endif
+ 
++/* Linux < 3.14 doesn't know IFA_FLAGS and rejects the whole request,
++ * so don't use the flags that need it. */
++#undef IFA_F_MANAGETEMPADDR
++#undef IFA_F_NOPREFIXROUTE
++
+ /* Linux defines IFA_FLAGS as an enum.
+  * For older kernels we know it exists if IFA_F_MANAGETEMPADDR does. */
+ #ifdef IFA_F_MANAGETEMPADDR
