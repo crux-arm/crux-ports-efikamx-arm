@@ -27,8 +27,9 @@ f:b8dd0aad383810cad920d6548cd1cb56:ports/core.pub
 f:5c6e07b84e23a619f7610dbb44d49ce4:ports/.footprint
 f:804bb419e539a70ad80e4c03df3c3411:ports/contrib.pub
 f:0b056dd3e5a3e1eacb7c9b38f0641e4d:dhcpcd/rc.dhcpcd
-f:6405406241a072a83654a732dc7b46f8:dhcpcd/.md5sum
-f:6e18773279e68003c461a8aba81b2e28:dhcpcd/Pkgfile
+f:368cbca564444b89be7ea97bb7213fd2:dhcpcd/.md5sum
+f:44148ad55088a6865d647f259585d6db:dhcpcd/Pkgfile
+f:0f4abf26631a11cf7aca27dad2ea00ec:dhcpcd/dhcpcd-linux-3.2.patch
 f:131a7abf96b5cbd339cba03d9cd7e595:dhcpcd/.footprint
 f:cf77f0fa6693596248fad7ebf97d7660:linux-efikamx/config-3.2.23
 f:f2938d887b38dbda804beda8b5df37d2:linux-efikamx/.md5sum
