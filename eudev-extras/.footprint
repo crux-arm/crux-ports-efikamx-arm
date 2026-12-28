@@ -1,0 +1,5 @@
+drwxr-xr-x	root/root	lib/
+drwxr-xr-x	root/root	lib/udev/
+-rwxr-xr-x	root/root	lib/udev/firmware-loader.sh
+drwxr-xr-x	root/root	lib/udev/rules.d/
+-rw-r--r--	root/root	lib/udev/rules.d/50-efikamx.rules

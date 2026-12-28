@@ -1,0 +1,15 @@
+# Description: Extra udev rules for the Genesi Efika MX
+# URL: https://github.com/crux-arm/crux-ports-efikamx-arm
+# Maintainer: CRUX-ARM System Team, devel at crux-arm dot nu
+# Depends on: eudev
+# Optional: linux-firmware
+
+name=eudev-extras
+version=1.0
+release=1
+source=(50-efikamx.rules firmware-loader.sh)
+
+build() {
+  install -D -m 0644 $SRC/50-efikamx.rules $PKG/lib/udev/rules.d/50-efikamx.rules
+  install -D -m 0755 $SRC/firmware-loader.sh $PKG/lib/udev/firmware-loader.sh
+}
