@@ -1,25 +1,18 @@
 # Description: Linux 3.x Kernel binaries for EfikaMX
-# URL: https://github.com/genesi/linux-testing
+# URL: https://github.com/sepen/linux-3.x-efikamx
 # Maintainer: CRUX-ARM System Team, devel at crux-arm dot nu
 # Depends on: gcc48 u-boot-tools
 
 name=linux-efikamx
 version=3.2.23
-release=1
+release=3
+_date=20261228
 
-source=(https://github.com/genesi/linux-testing/archive/refs/heads/master.zip \
+source=(https://github.com/sepen/linux-3.x-efikamx/archive/refs/tags/v$version-$_date.tar.gz \
   config-$version)
 
 build() {
-  cd linux-testing-master
-
-  # use short version number (e.g 3.2.23)
-  sed 's/EXTRAVERSION =.*/EXTRAVERSION =/' -i Makefile
-
-  # fix recent versions of bison
-  sed -i 's/^\(YYLTYPE yylloc;\)/extern YYLTYPE yylloc;/' scripts/dtc/dtc-lexer.*
-  # fix recent versions of perl
-  sed -i 's/defined(\(@[a-zA-Z0-9_]*\))/\1/g' kernel/timeconst.pl
+  cd linux-3.x-efikamx-$version-$_date
 
   # compile with gcc 4.8
   unset CFLAGS CPPFLAGS LDFLAGS
