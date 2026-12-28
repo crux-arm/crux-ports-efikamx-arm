@@ -1,3 +1,4 @@
+d:eudev-extras
 d:gcc48
 d:u-boot-tools
 d:linux-efikamx
@@ -9,6 +10,11 @@ d:ports
 d:pkgutils
 d:dhcpcd
 d:gcc48-binutils
+f:c63ea0df3780885a4dd1de7165a7cb3e:eudev-extras/Pkgfile
+f:2b956c70b1f2116a89f76b06a67d2864:eudev-extras/.footprint
+f:bda771f5fb034bce1c6c68ad71627022:eudev-extras/50-efikamx.rules
+f:767f1bcdb70b9fe555ccf25b434cbbf9:eudev-extras/firmware-loader.sh
+f:a47d994fc81e7dcfa024d20b1bc1d488:eudev-extras/.md5sum
 f:33b833ec777d81b4a4012343c8a2395f:gcc48/Pkgfile
 f:9965f11a1e724680f3bf05fcca4ec346:gcc48/.footprint
 f:a617c4d3fa11e0c9410ac213eb061677:gcc48/gcc-nocheck-fixincludes.patch
@@ -20,10 +26,10 @@ f:67ac0d7eda972ac2da0999aa3e35abb3:u-boot-tools/efikamx.patch
 f:afb917a1ca043a2268f908a5d682025d:u-boot-tools/.footprint
 f:31fc90eae8c2ed8bdfc678259f326bd3:u-boot-tools/update-uboot
 f:4f92e914f7d6816ce65052db0f247848:u-boot-tools/.md5sum
-f:60ccd86954acb6adaca8bc07f89a3229:linux-efikamx/Pkgfile
-f:5f563303ca989eb61b76c8be9ac64326:linux-efikamx/config-3.2.23
-f:05da3e7898b1e4494d892e5db89d313e:linux-efikamx/.footprint
-f:451aa07602214638042b3e3a24c97a4a:linux-efikamx/.md5sum
+f:8d8fa40c9ab159c67ed4cf2f1594005c:linux-efikamx/Pkgfile
+f:d7d9330d148f67fe79242b3c03f41a6a:linux-efikamx/config-3.2.23
+f:838c70d7ba35ca53316f8e0a569636ea:linux-efikamx/.footprint
+f:2bf65f249cefedb717d7a1a148438953:linux-efikamx/.md5sum
 f:0749aec8c392b736d99f1644e565bdd2:gcc48-libmpfr/Pkgfile
 f:79c55847cc831ebf6d0e4fb0574d46bc:gcc48-libmpfr/.footprint
 f:1360b827f03c7751fb9b5eabedc1fceb:gcc48-libmpfr/libmpfr-3.1.5-p2.patch.gz
