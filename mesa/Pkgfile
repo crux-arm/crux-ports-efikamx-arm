@@ -1,0 +1,47 @@
+# Description: Mesa 3D Graphics Library
+# URL: https://www.mesa3d.org/
+# Maintainer: CRUX Xorg Team, xorg-ports at crux dot nu
+# Arch Maintainer: CRUX-ARM System Team, devel at crux-arm dot nu
+# Depends on: libdrm libglvnd python3-mako python3-pyyaml xorg-libxfixes xorg-libxrandr xorg-libxshmfence xorg-libxxf86vm
+
+name=mesa
+version=25.1.7
+release=1
+source=(https://archive.mesa3d.org/$name-$version.tar.xz)
+
+build() {
+  # Mesa can't use the GPU of the Efika MX with its 3.2 kernel, so build
+  # only a software renderer. softpipe is the one that doesn't need llvm.
+  printf '%s' "$version-$release" > $name-$version/VERSION
+
+  meson setup build $name-$version $PKGMK_MESA \
+    --prefix=/usr \
+    --sysconfdir=/etc \
+    --buildtype=plain \
+    --wrap-mode nodownload \
+    -D b_lto=false \
+    -D b_pie=false \
+    -D b_pch=false \
+    -D llvm=disabled \
+    -D gallium-drivers=softpipe \
+    -D gallium-va=disabled \
+    -D gallium-vdpau=disabled \
+    -D vulkan-drivers= \
+    -D video-codecs= \
+    -D platforms=x11 \
+    -D glx=dri \
+    -D glvnd=enabled \
+    -D egl=enabled \
+    -D gbm=enabled \
+    -D gles1=disabled \
+    -D gles2=enabled \
+    -D libunwind=disabled \
+    -D lmsensors=disabled \
+    -D valgrind=disabled
+
+  meson compile -C build -j ${JOBS:-1}
+  DESTDIR=$PKG meson install -C build
+
+  # indirect rendering symlink
+  ln -s libGLX_mesa.so.0 $PKG/usr/lib/libGLX_indirect.so.0
+}
