@@ -4,9 +4,9 @@
 # Depends on: eudev-extras gcc48 u-boot-tools
 
 name=linux-efikamx
-version=3.2.23
-release=5
-_date=20261228.1
+version=3.2.102
+release=1
+_date=20261229
 
 source=(https://github.com/sepen/linux-3.x-efikamx/archive/refs/tags/v$version-$_date.tar.gz \
   config-$version)
@@ -30,7 +30,7 @@ build() {
   make mrproper
   cp $SRC/config-$version .config
 
-  make -j1 zImage
+  make -j ${JOBS:-1} zImage
 
   # config
   install -d -m 0755 $PKG/boot
@@ -46,7 +46,7 @@ build() {
     $PKG/boot/uImage-$version-efikamx
 
   # modules and firmware
-  make modules
+  make -j ${JOBS:-1} modules
   install -d -m 0755 $PKG/lib/{firmware,modules}
   make modules_install INSTALL_MOD_PATH=$PKG
   rm -f $PKG/lib/modules/*/{source,build}
