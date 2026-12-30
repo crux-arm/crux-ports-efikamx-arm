@@ -5,13 +5,14 @@
 # Depends on: libdrm libglvnd python3-mako python3-pyyaml xorg-libxfixes xorg-libxrandr xorg-libxshmfence xorg-libxxf86vm
 
 name=mesa
-version=25.1.7
+version=26.3.3
 release=1
 source=(https://archive.mesa3d.org/$name-$version.tar.xz)
 
 build() {
-  # Mesa can't use the GPU of the Efika MX with its 3.2 kernel, so build
-  # only a software renderer. softpipe is the one that doesn't need llvm.
+  # freedreno drives the GPU of the Efika MX (AMD Z430), and it needs the msm
+  # driver of a 6.x kernel. softpipe is the software renderer for the 3.2
+  # kernel. None of them needs llvm.
   printf '%s' "$version-$release" > $name-$version/VERSION
 
   meson setup build $name-$version $PKGMK_MESA \
@@ -23,9 +24,8 @@ build() {
     -D b_pie=false \
     -D b_pch=false \
     -D llvm=disabled \
-    -D gallium-drivers=softpipe \
+    -D gallium-drivers=freedreno,softpipe \
     -D gallium-va=disabled \
-    -D gallium-vdpau=disabled \
     -D vulkan-drivers= \
     -D video-codecs= \
     -D platforms=x11 \
