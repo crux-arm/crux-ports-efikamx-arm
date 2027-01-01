@@ -6,8 +6,8 @@
 
 name=linux-efikamx
 version=6.12.123
-release=1
-_date=20261230
+release=2
+_date=20261231
 
 source=(https://github.com/sepen/linux-6.x-efikamx/archive/refs/tags/v$version-$_date.tar.gz \
   msm.conf)
